@@ -1,0 +1,29 @@
+---
+import { contacts, offices, mapHref } from "../data/site";
+---
+<section id="contact" class="contact" aria-labelledby="contact-title" data-rec="W-R008">
+  <div class="container">
+    <div class="contact__head">
+      <h2 id="contact-title">Чотири офіси — один номер</h2>
+      <p>Проєктуємо й супроводжуємо об'єкти по всій Україні та Європі. Зустрітися можна в будь-якому з офісів.</p>
+    </div>
+    <ul class="offices">
+      {offices.map((o) => (
+        <li class="office">
+          <h3 class="office__city">{o.city}</h3>
+          <p class="office__addr">{o.addr}</p>
+          <a class="office__map" href={mapHref(o.city, o.addr)} target="_blank" rel="noopener">Маршрут на карті <span aria-hidden="true">↗</span><span class="visually-hidden"> — {o.city}</span></a>
+        </li>
+      ))}
+    </ul>
+    <div class="contact__lines">
+      <a class="contact__phone" href={`tel:${contacts.phoneRaw}`}><span class="contact__label">Тел.:</span> {contacts.phoneText}</a>
+      <a class="contact__mail" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+      <ul class="contact__msg">
+        <li><a class="chip chip--line" href={contacts.telegram} target="_blank" rel="noopener">Telegram</a></li>
+        <li><a class="chip chip--line" href={contacts.viber}>Viber</a></li>
+        <li><a class="chip chip--line" href={contacts.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

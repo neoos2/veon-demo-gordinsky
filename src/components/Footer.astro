@@ -1,0 +1,47 @@
+---
+import LogoMark from "./LogoMark.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, futurePages, socials, offices, contacts, NOTE_SOON } from "../data/site";
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="#top" class="footer__logo" aria-label="Студія Андрія Гординського — на початок сторінки"><LogoMark /></a>
+      <p>Студія Андрія Гординського — дизайн інтер'єрів, проєкти будинків, ремонт і будівництво.</p>
+    </div>
+    <nav class="footer__col" aria-label="Розділи сторінки (футер)">
+      <p class="footer__h">На сторінці</p>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="footer__col">
+      <p class="footer__h">Скоро на сайті</p>
+      <ul>{futurePages.map((p) => <li><FutureLink note={NOTE_SOON} class="link-soon link-soon--dark future-link--plain">{p}</FutureLink></li>)}</ul>
+    </div>
+    <div class="footer__col">
+      <p class="footer__h">Офіси</p>
+      <ul>{offices.map((o) => <li>{o.city}, {o.addr}</li>)}</ul>
+      <p class="footer__contact"><a href={`tel:${contacts.phoneRaw}`}>Тел.: {contacts.phoneText}</a><br /><a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <ul class="footer__social">
+      {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+      <li><a href={contacts.telegram} target="_blank" rel="noopener">Telegram</a></li>
+    </ul>
+    <p>© Студія Андрія Гординського</p>
+  </div>
+</footer>
+<div class="mbar" data-mbar data-rec="GA-R002,MA-R004,W-R002">
+  <a class="mbar__tel" href={`tel:${contacts.phoneRaw}`} aria-label={`Подзвонити: ${contacts.phoneText}`}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>
+  </a>
+  <details class="write write--up mbar__write">
+    <summary class="btn btn--primary write__btn"><span>Написати студії</span></summary>
+    <ul class="write__list">
+      <li><a href={contacts.telegram} target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a></li>
+      <li><a href={contacts.viber}>Viber <span aria-hidden="true">↗</span></a></li>
+      <li><a href={contacts.whatsapp} target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></li>
+      <li><a href={`mailto:${contacts.email}`}>E-mail <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </details>
+</div>

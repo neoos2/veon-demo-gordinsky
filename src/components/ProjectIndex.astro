@@ -1,0 +1,36 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import { projects, NOTE_SOON } from "../data/site";
+---
+<section id="index" class="pindex" aria-labelledby="index-title" data-rec="W-R003">
+  <div class="container pindex__head">
+    <h2 id="index-title" class="pindex__title">Кожен проєкт має ім'я</h2>
+    <p class="pindex__intro">У портфоліо студії 33 проєкти: квартири, будинки, клініка. Тут — дванадцять із них.<span class="pindex__hover"> Наведіть на назву, щоб побачити інтер'єр.</span></p>
+    <FutureLink note={NOTE_SOON} class="link-soon link-soon--dark">Усі 33 проєкти</FutureLink>
+  </div>
+  <div class="container pindex__body">
+    <ol class="pindex__list">
+      {projects.map((p, i) => (
+        <li class="prow" data-p={p.slug} data-name={p.name} data-kind={p.kind}>
+          <span class="prow__no" data-v={String(i + 1).padStart(2, "0")} aria-hidden="true"></span>
+          <h3 class="prow__name" lang={p.lang}>{p.name}</h3>
+          <p class="prow__kind">{p.kind}</p>
+          <p class="prow__line">{p.line}</p>
+          <Pic class="prow__thumb" name={p.img} widths={[400]} ratio={1} sizes="88px" alt={`${p.name} — ${p.kind.toLowerCase()}`} />
+          <FutureLink note={NOTE_SOON} class="prow__more future-link--plain"><svg class="prow__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="visually-hidden">Сторінка проєкту {p.name}</span></FutureLink>
+        </li>
+      ))}
+    </ol>
+    <div class="pindex__preview" aria-hidden="true">
+      <div class="pindex__frame">
+        {projects.map((p, i) => (
+          <div class:list={["pv", { "is-on": i === 0 }]} data-pv={p.slug}>
+            <Pic name={p.img} widths={p.w} ratio={1} sizes="(min-width: 64rem) 32vw, 1px" alt={`Візуалізація проєкту ${p.name}`} />
+          </div>
+        ))}
+      </div>
+      <p class="pindex__cap"><span class="pindex__cap-name" data-cap-name>{projects[0].name}</span><span class="pindex__cap-kind" data-cap-kind>{projects[0].kind}</span></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import Pic from "./Pic.astro";
+import { timeline } from "../data/site";
+---
+<section id="author" class="author" aria-labelledby="author-title">
+  <div class="container author__grid">
+    <figure class="author__photo">
+      <Pic name="author" widths={[554, 360]} ratio={554 / 788} sizes="(min-width: 64rem) 30vw, 70vw" alt="Андрій Гординський, архітектор і засновник студії" />
+    </figure>
+    <div class="author__body">
+      <h2 id="author-title" class="author__title">Андрій Гординський</h2>
+      <p class="author__role">Архітектор, дизайнер, засновник студії</p>
+      <blockquote class="author__quote">
+        <p>Мистецтво створення інтер'єру — це процес перетворення неживого приміщення в затишний житловий простір, який відображає характер і стиль життя персони, що живе в ньому.</p>
+      </blockquote>
+      <ul class="author__facts">
+        <li><strong>Лише за договором.</strong> Студія бере на себе відповідальність за результат.</li>
+        <li><strong>Супровід у вартості.</strong> Авторський і технічний супровід уже включено в ціну проєкту.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container">
+    <h3 class="author__tl-title">Шлях: від будівельного майданчика до студії</h3>
+    <ol class="tl">
+      {timeline.map((e) => (
+        <li class="tl__item">
+          <span class="tl__year" data-v={e.y} aria-hidden="true"></span>
+          <span class="visually-hidden">{e.y}: </span>
+          <p class="tl__text">{e.t}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

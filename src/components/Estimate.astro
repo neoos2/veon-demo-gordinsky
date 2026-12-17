@@ -1,0 +1,68 @@
+---
+// Three-question request builder. No sums (client prices and formulas are not confirmed);
+// the result is a text request sent by the visitor through the client's real channels.
+import { contacts } from "../data/site";
+const objects = ["Приватний будинок", "Приватний інтер'єр", "Суспільний інтер'єр"];
+const kinds = ["Спрощений", "Стандартний", "Технічний", "Доповнений"];
+const houseKinds = ["Стандартний", "Доповнений"];
+const mailBody = "Добрий день! Хочу дізнатися вартість проєкту.";
+---
+<section id="estimate" class="est" aria-labelledby="est-title" data-rec="S-R003,W-R005">
+  <div class="container est__grid">
+    <div class="est__intro">
+      <h2 id="est-title">Розрахунок вартості</h2>
+      <p>Три питання — і запит готовий. Фіксованого прайсу немає: студія рахує вартість дизайну й ремонту під ваш об'єкт і надсилає комерційну пропозицію.</p>
+      <p class="est__note">Відповідь прийде в месенджер або на пошту, яку ви оберете.</p>
+    </div>
+
+    <div class="calc" data-calc data-step="1">
+      <p class="calc__progress"><span data-calc-progress>Три питання</span></p>
+
+      <fieldset class="calc__q" data-q="1">
+        <legend class="calc__legend">Тип об'єкта</legend>
+        <div class="calc__opts">
+          {objects.map((o) => (
+            <label class="opt"><input type="radio" name="calc-object" value={o} /><span>{o}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="calc__q" data-q="2">
+        <legend class="calc__legend">Тип проєкту</legend>
+        <div class="calc__opts calc__opts--4">
+          {kinds.map((k) => (
+            <label class="opt" data-house={houseKinds.includes(k) ? "yes" : "no"}><input type="radio" name="calc-kind" value={k} /><span>{k}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="calc__q" data-q="3">
+        <label class="calc__legend" for="calc-area">Площа, м²</label>
+        <div class="calc__area">
+          <input id="calc-area" class="field" type="number" inputmode="numeric" min="5" max="10000" step="1" placeholder="Наприклад, 80" aria-describedby="calc-area-err" />
+          <button class="btn btn--ink" type="button" data-calc-done>Сформувати запит</button>
+        </div>
+        <p class="calc__err" id="calc-area-err" data-calc-err></p>
+      </div>
+
+      <div class="calc__q calc__result" data-q="4">
+        <p class="calc__legend">Ваш запит</p>
+        <p class="calc__summary" data-calc-summary aria-live="polite">Опишіть об'єкт, тип проєкту та площу — і надішліть студії.</p>
+        <div class="calc__send">
+          <button class="btn btn--ink calc__copy" type="button" data-calc-copy hidden>Скопіювати запит</button>
+          <a class="chip chip--line" href={contacts.telegram} target="_blank" rel="noopener">Telegram</a>
+          <a class="chip chip--line" href={contacts.viber}>Viber</a>
+          <a class="chip chip--line" href={contacts.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+          <a class="chip chip--line" data-calc-mail href={`mailto:${contacts.email}?subject=${encodeURIComponent("Розрахунок вартості")}&body=${encodeURIComponent(mailBody)}`}>E-mail</a>
+          <a class="chip chip--line" href={`tel:${contacts.phoneRaw}`}>Тел.: {contacts.phoneText}</a>
+        </div>
+        <p class="calc__status" data-calc-status role="status"></p>
+      </div>
+
+      <div class="calc__nav">
+        <button class="btn-text" type="button" data-calc-back hidden>← Назад</button>
+        <button class="btn-text" type="button" data-calc-restart hidden>Змінити відповіді</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import { steps } from "../data/site";
+---
+<section id="path" class="path" aria-labelledby="path-title">
+  <div class="container">
+    <h2 id="path-title" class="path__title">Від заміру до ключів — одна студія</h2>
+    <p class="path__hint">Шість етапів, одна команда. Натисніть на слово, щоб перейти до етапу.</p>
+    <div class="path__phrase" aria-label="Етапи роботи">
+      {steps.map((s, i) => (
+        <><span class="path__seg">
+          <button
+            class="path__word"
+            type="button"
+            id={`tab-${s.id}`}
+            aria-controls={`step-${s.id}`}
+            aria-pressed={i === 0 ? "true" : "false"}
+          >{i === 0 ? s.word.charAt(0).toUpperCase() + s.word.slice(1) : s.word}</button>
+          {i < steps.length - 1 && <span class="path__arrow" aria-hidden="true">→</span>}
+        </span>{" "}</>
+      ))}
+    </div>
+    <ol class="path__panels">
+      {steps.map((s, i) => (
+        <li class:list={["path__panel", { "is-on": i === 0 }]} id={`step-${s.id}`} tabindex="-1">
+          <span class="path__no" data-v={`${i + 1} / ${steps.length}`} aria-hidden="true"></span>
+          <h3 class="path__h">{s.title}</h3>
+          <p class="path__text">{s.text}</p>
+          <div class="path__get">
+            <p class="path__get-title">Що ви отримуєте</p>
+            <ul>{s.get.map((g) => <li>{g}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

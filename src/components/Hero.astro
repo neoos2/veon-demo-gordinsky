@@ -1,0 +1,36 @@
+---
+import Pic from "./Pic.astro";
+import WriteMenu from "./WriteMenu.astro";
+import { contacts } from "../data/site";
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+---
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <Pic
+      class="hero__pic"
+      name="hero-riverpark"
+      widths={[2400, 1600, 1000]}
+      ratio={16 / 10}
+      sizes="100vw"
+      eager
+      alt="Ріверпарк — квартира без глухих перегородок: кухня й вітальня в одному світлому просторі"
+      mobile={{ name: "hero-riverpark-m", widths: [900, 600], ratio: 4 / 5, media: "(max-width: 47.99rem)" }}
+    />
+    <a class="hero__caption" href="#index">
+      <span class="hero__caption-name">Ріверпарк</span>
+      <span class="hero__caption-kind">квартира · проєкт студії</span>
+      <span class="hero__caption-arrow" aria-hidden="true">↓</span>
+    </a>
+  </div>
+  <div class="hero__plate-wrap container">
+    <div class="hero__plate">
+      <h1 id="hero-title" class="hero__title">{h1}</h1>
+      <p class="hero__lead">Авторська студія архітектора Андрія Гординського. Львів, Київ, Дніпро, Одеса — і проєкти по Європі.</p>
+      <div class="hero__actions">
+        <WriteMenu class="hero__write" rec="GA-R002,MA-R004,W-R002" />
+        <a class="hero__phone" data-rec="GA-R002,MA-R004,W-R002" href={`tel:${contacts.phoneRaw}`}><span>Тел.:</span> {contacts.phoneText}</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE_SOON } from "../data/site";
+---
+<section id="case" class="case" aria-labelledby="case-title" data-rec="S-R007">
+  <div class="container case__grid">
+    <div class="case__intro">
+      <p class="case__kicker">Історія одного проєкту<br />Будинок, 2020 рік</p>
+      <h2 id="case-title" class="case__title">Сашина Кухня</h2>
+    </div>
+    <figure class="case__a">
+      <Pic name="case-1" widths={[1000, 600]} ratio={4 / 5} sizes="(min-width: 64rem) 36vw, 100vw" alt="Сашина Кухня — вітальня з рожевим диваном і дуговим світильником" />
+    </figure>
+    <div class="case__text">
+      <div class="case__part">
+        <h3>Задача</h3>
+        <p>Взимку 2020 року до студії звернулася замовниця: потрібен був інтер'єр будинку, де житиме її родина і де вона зможе знімати власні сюжети.</p>
+      </div>
+      <div class="case__part">
+        <h3>Рішення</h3>
+        <p>Насамперед це будинок для життя — затишний і комфортний, з урахуванням побажань, смаків і звичок кожного члена сім'ї. Стиль — суміш контемпорарі та модерну.</p>
+      </div>
+      <div class="case__part">
+        <h3>Що в інтер'єрі</h3>
+        <p>Спокійні теплі кольори — від кремового до світло-коричневого — з точковим освітленням і плавними лініями у вітальні та спальні. У ванній — чорно-білий контраст і ламані лінії дзеркал, урівноважені плавною формою ванни.</p>
+      </div>
+      <FutureLink note={NOTE_SOON} class="link-soon">Уся історія проєкту</FutureLink>
+    </div>
+    <figure class="case__b">
+      <Pic name="case-2" widths={[1600, 900]} ratio={16 / 9} sizes="(min-width: 64rem) 58vw, 100vw" alt="Сашина Кухня — вітальня й обідня зона з зеленими кріслами" />
+    </figure>
+    <figure class="case__c">
+      <Pic name="case-3" widths={[1000, 600]} ratio={4 / 5} sizes="(min-width: 64rem) 26vw, 100vw" alt="Сашина Кухня — кухня з островом і круглий обідній стіл" />
+    </figure>
+  </div>
+</section>

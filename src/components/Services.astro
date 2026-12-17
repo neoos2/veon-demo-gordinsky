@@ -1,0 +1,23 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { services, NOTE_SOON } from "../data/site";
+---
+<section id="services" class="services" aria-labelledby="services-title">
+  <div class="container services__grid">
+    <div class="services__intro">
+      <h2 id="services-title">Послуги</h2>
+      <p>Від дизайн-проєкту до будинку під ключ. Фіксованого прайсу немає: вартість залежить від типу проєкту й площі, тож рахуємо під ваш об'єкт.</p>
+      <a class="link-arrow" href="#estimate">До розрахунку вартості <span aria-hidden="true">↓</span></a>
+      <p class="services__soon">Окремі сторінки послуг: <FutureLink note={NOTE_SOON} class="link-soon">скоро на сайті</FutureLink></p>
+    </div>
+    <ul class="services__rows">
+      {services.map((s, i) => (
+        <li class:list={["srow", { "srow--lead": i === 0 }]}>
+          <h3 class="srow__title">{s.title}</h3>
+          <p class="srow__text">{s.text}</p>
+          {s.tags.length > 0 && <ul class="srow__tags" aria-label="Типи дизайн-проєкту">{s.tags.map((t) => <li>{t}</li>)}</ul>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

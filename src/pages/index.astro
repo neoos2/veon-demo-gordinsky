@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import ProjectIndex from "../components/ProjectIndex.astro";
+import CaseStudy from "../components/CaseStudy.astro";
+import Path from "../components/Path.astro";
+import Services from "../components/Services.astro";
+import Author from "../components/Author.astro";
+import Estimate from "../components/Estimate.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { contacts, offices, socials } from "../data/site";
+import "../styles/site.css";
+
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const h1 = "Дизайн інтер'єрів і будинків від заміру до ключів";
+const title = "Дизайн інтер'єру і проєкти будинків | Студія Гординського";
+const description = "Авторська студія Андрія Гординського: дизайн інтер'єру, проєкти будинків, ремонт власною бригадою. Львів, Київ, Дніпро, Одеса.";
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Студія Андрія Гординського",
+      "founder": { "@type": "Person", "name": "Андрій Гординський", "jobTitle": "Архітектор, дизайнер" },
+      "telephone": contacts.phoneRaw,
+      "email": contacts.email,
+      "sameAs": socials.map((s) => s.href),
+    },
+    ...offices.map((o) => ({
+      "@type": "ProfessionalService",
+      "name": `Студія Андрія Гординського — ${o.city}`,
+      "telephone": contacts.phoneRaw,
+      "email": contacts.email,
+      "address": { "@type": "PostalAddress", "addressLocality": o.city, "streetAddress": o.addr, "addressCountry": "UA" },
+    })),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/avif" href={B + "img/hero-riverpark-m-600.avif"} imagesrcset={`${B}img/hero-riverpark-m-900.avif 900w, ${B}img/hero-riverpark-m-600.avif 600w`} imagesizes="100vw" media="(max-width: 47.99rem)" fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero h1={h1} />
+  <ProjectIndex />
+  <CaseStudy />
+  <Path />
+  <Services />
+  <Author />
+  <Estimate />
+  <Contact />
+  <Footer slot="footer" />
+  <script src="../scripts/page.ts"></script>
+</Base>

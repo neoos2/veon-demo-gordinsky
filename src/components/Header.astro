@@ -1,0 +1,36 @@
+---
+import LogoMark from "./LogoMark.astro";
+import WriteMenu from "./WriteMenu.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, contacts, futurePages, NOTE_SOON } from "../data/site";
+---
+<header class="site-header">
+  <div class="site-header__in container">
+    <a class="brand" href="#top" aria-label="Студія Андрія Гординського — на початок сторінки">
+      <LogoMark class="brand__mark" />
+      <span class="brand__name"><span>Студія</span> Андрія Гординського</span>
+    </a>
+    <nav class="main-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="head-phone" href={`tel:${contacts.phoneRaw}`}><span class="head-phone__label">Тел.:</span> {contacts.phoneText}</a>
+    <WriteMenu class="head-write" />
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="visually-hidden">Меню</span>
+      <span class="burger__lines" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu__in container" aria-label="Меню">
+      <ul class="mobile-menu__anchors">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <ul class="mobile-menu__soon">
+        {futurePages.map((p) => <li><FutureLink note={NOTE_SOON}>{p}</FutureLink></li>)}
+      </ul>
+      <p class="mobile-menu__phone"><a href={`tel:${contacts.phoneRaw}`}>Тел.: {contacts.phoneText}</a></p>
+    </nav>
+  </div>
+</header>

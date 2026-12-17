@@ -1,0 +1,18 @@
+---
+// «Написати студії»: native <details> disclosure with the client's real channels (works without JS).
+import { contacts } from "../data/site";
+interface Props { class?: string; up?: boolean; label?: string; tone?: "greige" | "ink"; rec?: string; }
+const { class: cls, up = false, label = "Написати студії", tone = "greige", rec } = Astro.props;
+---
+<details class:list={["write", cls, { "write--up": up, "write--ink": tone === "ink" }]} data-rec={rec}>
+  <summary class="btn btn--primary write__btn">
+    <span>{label}</span>
+    <svg class="write__chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+  </summary>
+  <ul class="write__list">
+    <li><a href={contacts.telegram} target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a></li>
+    <li><a href={contacts.viber}>Viber <span aria-hidden="true">↗</span></a></li>
+    <li><a href={contacts.whatsapp} target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></li>
+    <li><a href={`mailto:${contacts.email}`}>E-mail <span aria-hidden="true">↗</span></a></li>
+  </ul>
+</details>

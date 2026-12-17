@@ -1,0 +1,46 @@
+/* Hallmark · shape: index-led portfolio · genre: editorial · theme: custom · job: hire · idea: "У кожного інтер'єру є ім'я і автор" · vibe: "архітектурний, тихий, точний, авторський" · paper: #F2F1EF · accent: #B3A9A7 · display: Geologica · body: Arsenal · hero: рендер на всю ширину з квадратною графітовою плашкою логотипа · nav: light bar with anchors, phone and write button · footer: graphite, logo, anchors, four offices · imagery: client photos · signature: іменний покажчик проєктів · axes: lime/thin-geometric/greige · posture: restrained · contrast: pass · fold: pass · v2.0.0
+ * Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (expressiveness), the project names set in 112px Geologica 300 carry the page instead of decoration */
+/* Design tokens from design/concept.md (veon-concept: colors #F2F1EF #262423 #B3A9A7 #424242 #5E5856, fonts Geologica + Arsenal). */
+:root {
+  /* colour roles */
+  --c-paper: #F2F1EF;      /* lime wash, light sections */
+  --c-ink: #262423;        /* deep graphite: dark sections, main text */
+  --c-greige: #B3A9A7;     /* brand greige: action, large fields */
+  --c-graphite: #424242;   /* brand graphite: secondary text, lines */
+  --c-muted: #5E5856;      /* secondary text on light */
+  --c-line: #8C8482;       /* UI borders (3:1 on paper) */
+
+  --color-bg: var(--c-paper);
+  --color-text: var(--c-ink);
+  --color-accent: var(--c-greige);
+
+  /* type */
+  --font-display: "Geologica", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Arsenal", "Segoe UI", Arial, sans-serif;
+  --fs-name: clamp(3rem, 1.6rem + 5.6vw, 7rem);      /* 48 → 112 */
+  --fs-h1: clamp(2.375rem, 1.7rem + 2.6vw, 4rem);    /* 38 → 64 */
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.3vw, 2.5rem);  /* 30 → 40 */
+  --fs-h3: clamp(1.3125rem, 1.2rem + .4vw, 1.5rem);  /* 21 → 24 */
+  --fs-body: clamp(1.0625rem, 1rem + .2vw, 1.125rem);/* 17 → 18 */
+  --fs-small: clamp(.875rem, .84rem + .15vw, .9375rem);/* 14 → 15 */
+  --lh-tight: 1.05;
+  --lh-head: 1.2;
+  --lh-text: 1.55;
+
+  /* space (multiples of 8) */
+  --s-1: .5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2.5rem; --s-5: 4rem; --s-6: 7.5rem;
+  --space: clamp(1.25rem, .3rem + 3.8vw, 3.75rem);   /* page gutter 20 → 60 */
+  --gap: 1.5rem;
+  --container: 1320px;
+  --section-y: clamp(4rem, 2.6rem + 5.6vw, 7.5rem);
+
+  --radius: 0;
+  --header-h: 72px;
+  --tap: 56px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+}
+@media (max-width: 47.99rem) { :root { --header-h: 64px; } }
